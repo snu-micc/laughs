@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=77.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "laughs"
+version = "0.1.0"
+license = "MIT"
+license-files = ["LICENSE"]
+description = "LAUGHS: Large Assembly Unit Graph Hierarchical System - SMILES to human-readable molecular notation"
+requires-python = ">=3.10"
+dependencies = [
+    "rdkit==2026.03.5",
+    "networkx>=3.0",
+    "pandas>=2.0",
+    "tqdm>=4.0",
+]
+
+[project.scripts]
+laughs = "laughs.cli.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["laughs*"]
+
